@@ -44,7 +44,40 @@ O produto tem três partes que se falam por uma API.
 | Site | Next.js 16 (App Router), React 19, next-intl, Tailwind 4 | Railway, atrás da Cloudflare |
 | Extensão | Manifest V3, Vite 8 com crxjs, React 19 | No navegador da pessoa, pela Chrome Web Store |
 
-Além delas, o LastForm usa PostgreSQL na rede privada da Railway, Cloudflare R2 para guardar o currículo por poucos segundos, Resend para os e-mails, Stripe para a cobrança, Gemini e Groq como provedores de IA, Umami para contar visitas nas páginas públicas e OAuth do Google, GitHub e LinkedIn para o login social. Um serviço agendado roda todo dia às 06:00 UTC e gera um relatório de operação, com um usuário de banco que só lê.
+### Tecnologias implementadas
+
+Tudo é escrito em TypeScript, nas três peças.
+
+**Servidor (API)**
+- Node 24 e Fastify 5 como base HTTP, com `@fastify/cors` para as origens confiáveis, `@fastify/rate-limit` para limitar pedidos por IP e `@fastify/multipart` para uploads.
+- PostgreSQL com Drizzle ORM e drizzle-kit. São 45 tabelas, uma pasta de esquema por domínio e migrações versionadas, aplicadas antes de cada publicação.
+- Better Auth para e-mail e senha, verificação de e-mail, troca de senha e login com Google, GitHub e LinkedIn.
+- Stripe para cobrança: checkout hospedado, assinaturas, pacotes, cupons e webhook.
+- AWS SDK (S3) apontado para o Cloudflare R2, com endereços assinados para o envio direto do currículo.
+- `mammoth` e `jszip` para ler DOCX e extrair o texto dos currículos.
+- Gemini e Groq como provedores de IA, com uma cadeia de modelos de reserva para o caso de um deles falhar.
+- Criptografia dos dados sensíveis e das chaves de IA guardadas pela pessoa, com chave própria no servidor.
+- `pino` para logs, OpenTelemetry para rastreamento e um serviço agendado para o relatório diário de operação.
+- Integração com o Emissor Nacional para nota fiscal de serviço, com assinatura digital (`node-forge`, `xml-crypto`, `@xmldom/xmldom`).
+- Vitest para testes.
+
+**Site**
+- Next.js 16 (App Router) e React 19.
+- `next-intl` para português e inglês, Tailwind 4 para o visual e o cliente do Better Auth para a sessão.
+- Preço estimado pelo país da pessoa, seguindo o poder de compra local.
+- Painel da conta, onboarding, revisão do currículo, tela de consentimento, Ajuda em menu guiado e painel de administração (convites, descontos, funil e bloqueios).
+- Vitest, Playwright para testes de ponta a ponta e ESLint.
+
+**Extensão**
+- Manifest V3, React 19 e Vite com o plugin crxjs.
+- Content script com Shadow DOM, para que o painel de revisão não herde o CSS do site da vaga.
+- Leitor de formulário (rótulo, tipo, limite de caracteres, obrigatoriedade), correspondência sem IA para os campos conhecidos, tratamento de campos condicionais, de menus personalizados e de seções que se repetem.
+- Vitest, Testing Library, jsdom e oxlint, com empacotamento para a Chrome Web Store.
+
+**Infraestrutura**
+- Railway com serviços separados para API, site e rotina agendada, e PostgreSQL na rede privada.
+- Cloudflare na frente do site e da API, e Cloudflare R2 para os arquivos temporários.
+- Resend para o envio e o recebimento de e-mails do domínio, Umami para visitas nas páginas públicas, Docker para o ambiente local e Chrome Web Store para distribuir a extensão (Chrome e Brave).
 
 ### Do currículo ao perfil
 
@@ -71,11 +104,24 @@ A IA muda o jogo em quatro pontos:
 
 Mesmo assim, a IA não é usada onde não precisa. Dados que o sistema já conhece com certeza (nome, e-mail, telefone, links) são preenchidos direto, por correspondência exata. Isso é mais rápido, não gasta chamada de IA e não envia o dado a nenhum provedor sem necessidade. A IA entra no que é ambíguo, e a revisão da pessoa fecha o ciclo.
 
-### Escolha da IA e planos
+### Planos e vantagens de cada um
 
-Nos planos Free e Plus, a pessoa escolhe entre Gemini (Google) e Groq e usa a própria conta, com a chave guardada cifrada. No plano Pro, a IA é a do LastForm: usamos a chave paga do Gemini, e a pessoa não precisa cadastrar chave de API nenhuma.
+Dá para começar sem cartão de crédito. A IA que lê o currículo e preenche os formulários roda na conta da própria pessoa, no Google (Gemini) ou no Groq, e o LastForm não cobra por esse uso. A assinatura paga o que o LastForm entrega a mais: menos tempo com formulários e uma busca de emprego mais prática.
 
-O Free preenche com os dados do currículo, 10 vezes por mês. O Plus permite até 500 preenchimentos por mês e passa a aprender com as respostas novas, salvando-as para as próximas candidaturas. O Pro permite até 1000 preenchimentos por mês, usa a IA do LastForm e guarda CPF, endereço e outros dados sensíveis com criptografia. Nenhum plano é ilimitado: há também um teto de chamadas de IA por hora e por dia, para conter uso em lote e automação.
+| | Free | Plus | Pro |
+|---|---|---|---|
+| Preenchimentos por mês | 10 | Até 500 | Até 1000 |
+| Extensão do navegador | Sim | Sim | Sim |
+| Leitura do currículo (PDF e DOCX) | Sim | Sim | Sim |
+| Revisão de cada campo antes de preencher | Sim | Sim | Sim |
+| Banco de respostas: aprende com as suas respostas e salva para as próximas candidaturas | Não | Sim | Sim |
+| IA | Gemini ou Groq, com a sua chave | Gemini ou Groq, com a sua chave | IA do LastForm, sem precisar cadastrar chave de API |
+| CPF, endereço e outros dados sensíveis, com criptografia | Não | Não | Sim |
+| Baixar ou apagar seus dados | Sim | Sim | Sim |
+
+O Free preenche com os dados do currículo e não guarda respostas extras. O Plus acrescenta o banco de respostas, que reaproveita o que você já respondeu quando a mesma pergunta voltar, como "Por que você quer trabalhar aqui?". O Pro acrescenta a IA do LastForm, que usa a chave paga do Gemini e dispensa qualquer configuração, e a guarda de dados sensíveis, cifrados e liberados só depois de um aceite específico.
+
+Algumas regras valem para todos os planos. Nenhum plano é ilimitado: há também um teto de chamadas de IA por hora e por dia, para conter uso em lote e automação. Quem muda para um plano menor perde os benefícios na hora, mas os dados já salvos continuam guardados (os sensíveis, cifrados) e voltam a valer se a pessoa retornar ao plano. O preço do Plus e do Pro varia por país, seguindo o poder de compra local. Existem pacotes de 3 e 6 meses, cupons de desconto, convites e um programa de indicação.
 
 ### Privacidade e segurança
 
