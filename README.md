@@ -26,7 +26,7 @@ A primeira versão, descrita mais abaixo, era uma extensão que rodava inteira d
 | Onde roda | Só no navegador | Extensão, site e servidor próprio |
 | Conta | Não existe | E-mail e senha, login com Google, GitHub e LinkedIn |
 | Currículo | PDF lido localmente com pdf.js | PDF e DOCX lidos no servidor, com revisão da pessoa antes de salvar |
-| Dados | `chrome.storage.local` | PostgreSQL, com exportação e exclusão a pedido |
+| Dados | `chrome.storage.local` | PostgreSQL. Você baixa ou apaga tudo quando quiser |
 | IA | Gemini gratuito, com a chave da pessoa | Gemini ou Groq com a chave da pessoa, ou a IA do LastForm no plano Pro |
 | Respostas novas | Salvas só no navegador | Banco de respostas na conta, reaproveitado nas próximas vagas |
 | Dados sensíveis | Não tratados | Criptografados, só no Pro e só com consentimento |
@@ -117,7 +117,7 @@ Dá para começar sem cartão de crédito. A IA que lê o currículo e preenche 
 | Banco de respostas: aprende com as suas respostas e salva para as próximas candidaturas | Não | Sim | Sim |
 | IA | Gemini ou Groq, com a sua chave | Gemini ou Groq, com a sua chave | IA do LastForm, sem precisar cadastrar chave de API |
 | CPF, endereço e outros dados sensíveis, com criptografia | Não | Não | Sim |
-| Baixar ou apagar seus dados | Sim | Sim | Sim |
+| Seus dados sob seu controle: baixe ou apague tudo quando quiser | Sim | Sim | Sim |
 
 O Free preenche com os dados do currículo e não guarda respostas extras. O Plus acrescenta o banco de respostas, que reaproveita o que você já respondeu quando a mesma pergunta voltar, como "Por que você quer trabalhar aqui?". O Pro acrescenta a IA do LastForm, que usa a chave paga do Gemini e dispensa qualquer configuração, e a guarda de dados sensíveis, cifrados e liberados só depois de um aceite específico.
 
@@ -125,7 +125,7 @@ Algumas regras valem para todos os planos. Nenhum plano é ilimitado: há també
 
 ### Privacidade e segurança
 
-Dados sensíveis, como CPF, RG, endereço e diversidade, só são guardados no plano Pro, cifrados no servidor, e só depois de um aceite específico em Configurações. Quem desliga o consentimento tem os dados apagados na hora. O envio de informações a um provedor de IA também depende de consentimento explícito, que a pessoa pode retirar. A conta pode ser exportada e excluída a qualquer momento, em linha com a LGPD. O login usa cookie de sessão, a API limita o número de pedidos por IP e o servidor lê o plano da pessoa a cada requisição, sem confiar no que o navegador informa.
+Dados sensíveis, como CPF, RG, endereço e diversidade, só são guardados no plano Pro, cifrados no servidor, e só depois de um aceite específico em Configurações. Quem desliga o consentimento tem os dados apagados na hora. O envio de informações a um provedor de IA também depende de consentimento explícito, que a pessoa pode retirar. Você pode baixar ou apagar tudo quando quiser, em linha com a LGPD. O login usa cookie de sessão, a API limita o número de pedidos por IP e o servidor lê o plano da pessoa a cada requisição, sem confiar no que o navegador informa.
 
 ### Qualidade e operação
 
