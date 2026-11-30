@@ -1,3 +1,5 @@
+> **Este projeto evoluiu para um SaaS.** O LastForm agora vive em um repositório privado. Para saber mais, acesse [lastform.com.br](https://lastform.com.br).
+
 # LAST Form
 
 <img src="public/icons/icon128.png" alt="LAST Form" width="64" />
