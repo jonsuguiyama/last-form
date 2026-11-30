@@ -4,10 +4,11 @@
 > Este repositório guarda a primeira versão. Hoje o LastForm é um serviço em repositório privado, e agora conta com:
 >
 > - Preenchimento de formulários de vaga com um clique, a partir do seu currículo em PDF ou .docx.
-> - Banco de respostas que reaproveita o que você já respondeu, como "Por que você quer trabalhar aqui?", e aprende com as suas correções.
+> - Entende o que cada campo pede, em vez de só copiar um dado salvo: separa nome, telefone e endereço conforme o formulário e responde perguntas como "Por que você quer essa vaga?" com base no seu perfil.
+> - Funciona em qualquer site de vagas, sem integração específica, e traduz as respostas para o idioma do formulário.
+> - Aprende com as suas correções e guarda suas respostas, para reaproveitar quando a pergunta voltar.
 > - Escolha da IA: Gemini ou Groq, na sua própria conta. No plano Pro a IA fica por nossa conta, e você não precisa cadastrar a sua própria chave de API.
 > - CPF, endereço e outros dados sensíveis guardados com criptografia, no plano Pro.
-> - Seus dados sob seu controle: baixe ou apague tudo quando quiser.
 > - Revisão de cada campo antes de enviar: nada vai sem a sua aprovação.
 > - Português e inglês.
 >
@@ -26,7 +27,7 @@ A primeira versão, descrita mais abaixo, era uma extensão que rodava inteira d
 | Onde roda | Só no navegador | Extensão, site e servidor próprio |
 | Conta | Não existe | E-mail e senha, login com Google, GitHub e LinkedIn |
 | Currículo | PDF lido localmente com pdf.js | PDF e DOCX lidos no servidor, com revisão da pessoa antes de salvar |
-| Dados | `chrome.storage.local` | PostgreSQL. Você baixa ou apaga tudo quando quiser |
+| Dados | `chrome.storage.local` | PostgreSQL |
 | IA | Gemini gratuito, com a chave da pessoa | Gemini ou Groq com a chave da pessoa, ou a IA do LastForm no plano Pro |
 | Respostas novas | Salvas só no navegador | Banco de respostas na conta, reaproveitado nas próximas vagas |
 | Dados sensíveis | Não tratados | Criptografados, só no Pro e só com consentimento |
@@ -95,6 +96,18 @@ Seções que se repetem, como "Adicionar experiência" e "Adicionar formação",
 
 Formulário de vaga não tem padrão. Cada empresa e cada sistema de recrutamento chama o mesmo campo de um jeito, pede coisas em ordem diferente, impõe limites de caracteres diferentes e mistura perguntas objetivas com perguntas abertas, como "Por que você quer trabalhar aqui?". Um preenchedor baseado só em regras precisa de uma regra nova para cada variação, e sempre perde para a próxima que aparece.
 
+O LastForm usa IA para entender o que cada campo pede antes de decidir a resposta. Um preenchimento comum apenas copia um dado salvo para o campo.
+
+| | Preenchimento comum | LastForm |
+|---|---|---|
+| Preenche nome e e-mail | Sim | Sim |
+| Preenche LinkedIn e portfólio | Sim | Sim |
+| Separa nome, telefone e endereço conforme o formulário pede | Não | Sim |
+| Responde perguntas como "Por que você quer essa vaga?" com base no seu perfil | Não | Sim |
+| Funciona em qualquer site de vagas, sem integração específica | Não | Sim |
+| Traduz as respostas para o idioma do formulário | Não | Sim |
+| Aprende com as suas correções | Não | Sim |
+
 A IA muda o jogo em quatro pontos:
 
 1. Ela entende o campo pelo contexto. Um campo chamado "Pretensão", "Expectativa" ou "Faixa desejada" é reconhecido pelo que significa, e não pelo nome exato.
@@ -117,7 +130,6 @@ Dá para começar sem cartão de crédito. A IA que lê o currículo e preenche 
 | Banco de respostas: aprende com as suas respostas e salva para as próximas candidaturas | Não | Sim | Sim |
 | IA | Gemini ou Groq, com a sua chave | Gemini ou Groq, com a sua chave | IA do LastForm, sem precisar cadastrar chave de API |
 | CPF, endereço e outros dados sensíveis, com criptografia | Não | Não | Sim |
-| Seus dados sob seu controle: baixe ou apague tudo quando quiser | Sim | Sim | Sim |
 
 O Free preenche com os dados do currículo e não guarda respostas extras. O Plus acrescenta o banco de respostas, que reaproveita o que você já respondeu quando a mesma pergunta voltar, como "Por que você quer trabalhar aqui?". O Pro acrescenta a IA do LastForm, que usa a chave paga do Gemini e dispensa qualquer configuração, e a guarda de dados sensíveis, cifrados e liberados só depois de um aceite específico.
 
@@ -125,7 +137,7 @@ Algumas regras valem para todos os planos. Nenhum plano é ilimitado: há també
 
 ### Privacidade e segurança
 
-Dados sensíveis, como CPF, RG, endereço e diversidade, só são guardados no plano Pro, cifrados no servidor, e só depois de um aceite específico em Configurações. Quem desliga o consentimento tem os dados apagados na hora. O envio de informações a um provedor de IA também depende de consentimento explícito, que a pessoa pode retirar. Você pode baixar ou apagar tudo quando quiser, em linha com a LGPD. O login usa cookie de sessão, a API limita o número de pedidos por IP e o servidor lê o plano da pessoa a cada requisição, sem confiar no que o navegador informa.
+Dados sensíveis, como CPF, RG, endereço e diversidade, só são guardados no plano Pro, cifrados no servidor, e só depois de um aceite específico em Configurações. Quem desliga o consentimento tem os dados apagados na hora. O envio de informações a um provedor de IA também depende de consentimento explícito, que a pessoa pode retirar. O login usa cookie de sessão, a API limita o número de pedidos por IP e o servidor lê o plano da pessoa a cada requisição, sem confiar no que o navegador informa.
 
 ### Qualidade e operação
 
