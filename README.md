@@ -4,13 +4,6 @@
 
 O último formulário de candidatura que você vai precisar preencher!
 
-Extensão Chrome que ajuda a preencher formulários de candidatura a vaga a partir do
-seu currículo. É universal (funciona em qualquer site, não só ATS conhecidos como
-Gupy/LinkedIn), usando o Gemini (free tier) pra mapear campos e adaptar textos a
-limites de caracteres. **Nunca envia uma candidatura sozinho**: sempre mostra um
-painel de revisão editável antes de escrever qualquer coisa na página, e o botão
-final de "enviar" é sempre seu.
-
 ## O novo LastForm
 
 O LastForm agora é um produto completo, com conta, painel e extensão para o Chrome, em português e inglês. O que mudou desde esta primeira versão:
@@ -55,7 +48,7 @@ Conheça em [lastform.com.br](https://lastform.com.br).
 Como a ferramenta ainda está em desenvolvimento, ainda existem alguns edge cases
 pra trabalhar.
 
-## Segurança
+## Segurança da primeira versão
 
 - Perfil e API key ficam só em `chrome.storage.local` (nunca saem do seu navegador,
   exceto as chamadas que você mesmo aciona pra API do Gemini).
