@@ -1,13 +1,19 @@
 > [!IMPORTANT]
-> ## O LastForm seguiu em frente
+> ## O LastForm deu tão certo que evoluiu e virou um SaaS
 >
-> Este repositório guarda a primeira versão do LastForm, uma extensão do Chrome. O projeto continuou em um repositório privado e hoje você pode usá-lo em **[lastform.com.br](https://lastform.com.br)**.
+> Este repositório guarda a primeira versão. Hoje o LastForm é um serviço em repositório privado, e agora conta com:
 >
-> Você envia seu currículo uma vez, em PDF ou .docx, e o LastForm preenche os formulários de vaga por você. Abra a vaga, clique na extensão e os campos se completam. Antes de enviar, você revisa tudo: nada vai sem a sua aprovação.
+> - Preenchimento de formulários de vaga com um clique, a partir do seu currículo em PDF ou .docx.
+> - Banco de respostas que reaproveita o que você já respondeu, como "Por que você quer trabalhar aqui?", e aprende com as suas correções.
+> - Escolha da IA: Gemini ou Groq, na sua própria conta. No plano Pro a IA já vem por nossa conta, sem chave nenhuma.
+> - CPF, endereço e outros dados sensíveis guardados com criptografia, no plano Pro.
+> - Seus dados sob seu controle: baixe ou apague tudo quando quiser.
+> - Revisão de cada campo antes de enviar: nada vai sem a sua aprovação.
+> - Português e inglês.
 >
-> Ele guarda o que você já respondeu, como "Por que você quer trabalhar aqui?", e reaproveita a resposta quando a pergunta voltar. Também aprende com as suas correções. A IA é a sua: você escolhe entre Gemini e Groq e usa a sua própria conta. No plano Pro ela já vem por nossa conta, sem chave nenhuma, e você pode guardar CPF e endereço com criptografia. Seus dados são seus, e você baixa ou apaga tudo quando quiser.
+> Dá para começar de graça, sem cartão: são 10 preenchimentos por mês. Os planos Plus (500 por mês) e Pro (1000 por mês) liberam mais.
 >
-> Comece de graça, sem cartão: são 10 preenchimentos por mês. Os planos Plus (500 por mês) e Pro (1000 por mês) liberam mais.
+> **Conheça mais em [lastform.com.br](https://lastform.com.br).**
 
 ---
 
