@@ -4,7 +4,7 @@
 
 Preencha formulários de vaga em segundos.
 
-O LastForm agora é um produto completo, com conta, painel e extensão para o Chrome, em português e inglês. O que mudou desde a primeira versão:
+O LastForm preenche formulários de vaga a partir do seu currículo. Tem conta, painel e extensão para o Chrome, em português e inglês. O que ele faz:
 
 - **Currículo em PDF ou .docx.** O LastForm organiza sua experiência, formação, habilidades e contatos, e você só revisa.
 - **Um clique, formulário preenchido.** A extensão encontra os campos da vaga aberta na tela e preenche tudo.
