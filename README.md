@@ -5,13 +5,13 @@
 >
 > - Preenchimento de formulários de vaga com um clique, a partir do seu currículo em PDF ou .docx.
 > - Banco de respostas que reaproveita o que você já respondeu, como "Por que você quer trabalhar aqui?", e aprende com as suas correções.
-> - Escolha da IA: Gemini ou Groq, na sua própria conta. No plano Pro a IA já vem por nossa conta, sem chave nenhuma.
+> - Escolha da IA: Gemini ou Groq, na sua própria conta. No plano Pro a IA fica por nossa conta, e você não precisa cadastrar a sua própria chave de API.
 > - CPF, endereço e outros dados sensíveis guardados com criptografia, no plano Pro.
 > - Seus dados sob seu controle: baixe ou apague tudo quando quiser.
 > - Revisão de cada campo antes de enviar: nada vai sem a sua aprovação.
 > - Português e inglês.
 >
-> Dá para começar de graça, sem cartão: são 10 preenchimentos por mês. Os planos Plus (500 por mês) e Pro (1000 por mês) liberam mais.
+> Dá para começar de graça, sem cartão: são 10 preenchimentos por mês. O plano Plus libera até 500 preenchimentos por mês, e o Pro, até 1000.
 >
 > **Conheça mais em [lastform.com.br](https://lastform.com.br).**
 
