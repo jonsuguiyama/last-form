@@ -1,20 +1,13 @@
 > [!IMPORTANT]
-> ## Este projeto evoluiu para um SaaS
+> ## O LastForm seguiu em frente
 >
-> O LastForm agora vive em um repositório privado. Para saber mais, acesse **[lastform.com.br](https://lastform.com.br)**.
+> Este repositório guarda a primeira versão do LastForm, uma extensão do Chrome. O projeto continuou em um repositório privado e hoje você pode usá-lo em **[lastform.com.br](https://lastform.com.br)**.
 >
-> O LastForm preenche formulários de vaga a partir do seu currículo. Tem conta, painel e extensão para o Chrome, em português e inglês. O que ele faz:
+> Você envia seu currículo uma vez, em PDF ou .docx, e o LastForm preenche os formulários de vaga por você. Abra a vaga, clique na extensão e os campos se completam. Antes de enviar, você revisa tudo: nada vai sem a sua aprovação.
 >
-> - **Currículo em PDF ou .docx.** Organiza sua experiência, formação, habilidades e contatos, e você só revisa.
-> - **Um clique, formulário preenchido.** A extensão encontra os campos da vaga aberta na tela e preenche tudo.
-> - **Aprende com você.** Suas respostas e correções melhoram os próximos preenchimentos.
-> - **Banco de respostas.** Guarda o que você já respondeu, como "Por que você quer trabalhar aqui?", e reaproveita quando a pergunta aparecer de novo.
-> - **Escolha a sua IA.** Gemini (Google) ou Groq, rodando direto da sua conta.
-> - **Plano Pro sem chave.** A IA fica por nossa conta, sem configurar nada, e o plano guarda CPF, endereço e outros dados sensíveis com criptografia.
-> - **Seus dados sob seu controle.** Baixe ou apague tudo quando quiser.
-> - **Você sempre revisa.** Nada é enviado sem a sua aprovação.
+> Ele guarda o que você já respondeu, como "Por que você quer trabalhar aqui?", e reaproveita a resposta quando a pergunta voltar. Também aprende com as suas correções. A IA é a sua: você escolhe entre Gemini e Groq e usa a sua própria conta. No plano Pro ela já vem por nossa conta, sem chave nenhuma, e você pode guardar CPF e endereço com criptografia. Seus dados são seus, e você baixa ou apaga tudo quando quiser.
 >
-> Dá para começar de graça, sem cartão: o plano Free inclui 10 preenchimentos por mês. Os planos Plus e Pro aumentam o limite.
+> Comece de graça, sem cartão: são 10 preenchimentos por mês. Os planos Plus (500 por mês) e Pro (1000 por mês) liberam mais.
 
 ---
 
