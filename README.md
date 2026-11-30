@@ -2,13 +2,6 @@
 
 # LAST Form
 
-<img src="public/icons/icon128.png" alt="LAST Form" width="64" />
-
-[![CI](https://github.com/jonsuguiyama/last-form/actions/workflows/ci.yml/badge.svg)](https://github.com/jonsuguiyama/last-form/actions/workflows/ci.yml)
-[![codecov](https://codecov.io/gh/jonsuguiyama/last-form/graph/badge.svg)](https://codecov.io/gh/jonsuguiyama/last-form)
-[![Version](https://img.shields.io/github/package-json/v/jonsuguiyama/last-form)](https://github.com/jonsuguiyama/last-form/blob/main/package.json)
-[![License](https://img.shields.io/github/license/jonsuguiyama/last-form)](https://github.com/jonsuguiyama/last-form/blob/main/LICENSE)
-
 O último formulário de candidatura que você vai precisar preencher!
 
 Extensão Chrome que ajuda a preencher formulários de candidatura a vaga a partir do
@@ -45,34 +38,6 @@ final de "enviar" é sempre seu.
 Como a ferramenta ainda está em desenvolvimento, ainda existem alguns edge cases
 pra trabalhar.
 
-## Rodando localmente
-
-```bash
-npm install
-npm run dev     # build com watch, pra carregar como unpacked e ter HMR
-npm run build   # build de produção em dist/
-npm test        # roda a suíte de testes (vitest)
-```
-
-## Carregando no Chrome
-
-1. Rode `npm run build` (ou `npm run dev` pra desenvolvimento com hot-reload).
-2. Abra `chrome://extensions`.
-3. Ative o "Modo de desenvolvedor" (canto superior direito).
-4. Clique em "Carregar sem compactação" ("Load unpacked") e selecione a pasta `dist/`.
-5. Clique no ícone da extensão → "Editar meu perfil / currículo" pra abrir a tela de
-   Opções, colar sua API key do Gemini (gratuita em
-   [aistudio.google.com/apikey](https://aistudio.google.com/apikey)) e subir seu
-   currículo em PDF.
-6. Em qualquer página com formulário de candidatura, clique no ícone da extensão →
-   "Analisar esta página".
-
-## Estrutura
-
-Ver comentários em cada módulo de `src/lib/`: cada um tem uma responsabilidade
-única (scanner de DOM, espera de DOM, motor de preenchimento, navegação de wizard,
-seções dinâmicas, cliente do Gemini, schema/matching do perfil).
-
 ## Segurança
 
 - Perfil e API key ficam só em `chrome.storage.local` (nunca saem do seu navegador,
@@ -89,22 +54,6 @@ seções dinâmicas, cliente do Gemini, schema/matching do perfil).
   própria página, sob demanda sua. A diferença é que aqui o preenchimento é
   inteligente (entende o contexto de cada campo em vez de só bater com o nome do
   input) e sempre passa por uma revisão editável antes de ir pra página.
-
-## Próximo passo
-
-Hoje isso roda só como extensão "unpacked" (carregada manualmente via
-`chrome://extensions`). O próximo passo seria disponibilizar essa extensão na
-Chrome Web Store, o que exige criar uma conta de desenvolvedor e passar pela
-revisão do Google. Vou fazer isso assim que tiver uma versão digna e funcionando
-de maneira bem satisfatória.
-
-## Contribuindo
-
-Esse projeto é pequeno e ainda em desenvolvimento, mas contribuições são muito
-bem-vindas! Se você quiser ajudar, seja com uma correção de bug, uma heurística
-nova pra algum tipo de formulário que não é bem detectado, ou até uma ideia de
-feature, sinta-se à vontade pra abrir uma issue ou mandar um PR. Antes de mandar
-código, rode `npm test` pra garantir que a suíte continua passando.
 
 ## License
 
