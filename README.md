@@ -6,7 +6,7 @@
 > - Preenchimento de formulários de vaga com um clique, a partir do seu currículo em PDF ou .docx.
 > - Entende o que cada campo pede, em vez de só copiar um dado salvo: separa nome, telefone e endereço conforme o formulário e responde perguntas como "Por que você quer essa vaga?" com base no seu perfil.
 > - Funciona em qualquer site de vagas, sem integração específica, e traduz as respostas para o idioma do formulário.
-> - Aprende com as suas correções e guarda suas respostas, para reaproveitar quando a pergunta voltar.
+> - A IA aprende com as suas respostas e correções: o que você responde uma vez fica salvo e é reaproveitado nas próximas candidaturas, quando a mesma pergunta aparecer de novo.
 > - Escolha da IA: Gemini ou Groq, na sua própria conta. No plano Pro a IA fica por nossa conta, e você não precisa cadastrar a sua própria chave de API.
 > - CPF, endereço e outros dados sensíveis guardados com criptografia, no plano Pro.
 > - Revisão de cada campo antes de enviar: nada vai sem a sua aprovação.
@@ -29,7 +29,7 @@ A primeira versão, descrita mais abaixo, era uma extensão que rodava inteira d
 | Currículo | PDF lido localmente com pdf.js | PDF e DOCX lidos no servidor, com revisão da pessoa antes de salvar |
 | Dados | `chrome.storage.local` | PostgreSQL |
 | IA | Gemini gratuito, com a chave da pessoa | Gemini ou Groq com a chave da pessoa, ou a IA do LastForm no plano Pro |
-| Respostas novas | Salvas só no navegador | Banco de respostas na conta, reaproveitado nas próximas vagas |
+| Respostas novas | Salvas só no navegador | A IA aprende com as suas respostas e as reaproveita nas próximas vagas |
 | Dados sensíveis | Não tratados | Criptografados, só no Pro e só com consentimento |
 | Falhas | Sem registro | Telemetria de falhas agrupadas para corrigir o que realmente quebra |
 | Idiomas | Português | Português e inglês |
@@ -127,11 +127,11 @@ Dá para começar sem cartão de crédito. A IA que lê o currículo e preenche 
 | Extensão do navegador | Sim | Sim | Sim |
 | Leitura do currículo (PDF e DOCX) | Sim | Sim | Sim |
 | Revisão de cada campo antes de preencher | Sim | Sim | Sim |
-| Banco de respostas: aprende com as suas respostas e salva para as próximas candidaturas | Não | Sim | Sim |
+| A IA aprende com as suas respostas e as salva para as próximas candidaturas | Não | Sim | Sim |
 | IA | Gemini ou Groq, com a sua chave | Gemini ou Groq, com a sua chave | IA do LastForm, sem precisar cadastrar chave de API |
 | CPF, endereço e outros dados sensíveis, com criptografia | Não | Não | Sim |
 
-O Free preenche com os dados do currículo e não guarda respostas extras. O Plus acrescenta o banco de respostas, que reaproveita o que você já respondeu quando a mesma pergunta voltar, como "Por que você quer trabalhar aqui?". O Pro acrescenta a IA do LastForm, que usa a chave paga do Gemini e dispensa qualquer configuração, e a guarda de dados sensíveis, cifrados e liberados só depois de um aceite específico.
+O Free preenche com os dados do currículo e não guarda respostas extras. O Plus acrescenta o aprendizado: a IA guarda o que você responde ou corrige e reaproveita quando a mesma pergunta voltar, como "Por que você quer trabalhar aqui?". O Pro acrescenta a IA do LastForm, que usa a chave paga do Gemini e dispensa qualquer configuração, e a guarda de dados sensíveis, cifrados e liberados só depois de um aceite específico.
 
 Algumas regras valem para todos os planos. Nenhum plano é ilimitado: há também um teto de chamadas de IA por hora e por dia, para conter uso em lote e automação. Quem muda para um plano menor perde os benefícios na hora, mas os dados já salvos continuam guardados (os sensíveis, cifrados) e voltam a valer se a pessoa retornar ao plano. O preço do Plus e do Pro varia por país, seguindo o poder de compra local. Existem pacotes de 3 e 6 meses, cupons de desconto, convites e um programa de indicação.
 
