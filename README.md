@@ -19,50 +19,6 @@ Dá para começar de graça, sem cartão: o plano Free inclui 10 preenchimentos 
 
 Conheça em [lastform.com.br](https://lastform.com.br).
 
-## Como funcionava a primeira versão
-
-1. **Perfil**: você sobe seu currículo em PDF na tela de Opções. Um parser local
-   (`pdf.js`, sem enviar o binário pra fora) destrincha o PDF, extrai o texto e os
-   links, e só então esse conteúdo limpo é mandado pro Gemini, que extrai os dados
-   estruturados (experiências, educação, skills...). Você revisa/edita antes de
-   salvar, e tudo fica só em `chrome.storage.local`, no seu navegador.
-2. **Análise**: em qualquer página de vaga, clique em "Analisar formulário". Um
-   content script escaneia os campos do formulário (label, tipo, limite de
-   caracteres, obrigatoriedade) e manda pro background, que resolve o que já tem
-   salvo localmente (`fieldBindings`/`customQA`) e pede ao Gemini o resto.
-3. **Revisão**: um painel é injetado na própria página (Shadow DOM, não conflita com
-   o CSS do site) mostrando o valor proposto por campo, editável. Campos onde faltam
-   dados no perfil ficam em destaque, e campos obrigatórios bloqueiam o botão de
-   preencher até você responder. Se o formulário pedir algo que não está no seu
-   currículo, você preenche ali mesmo, e a resposta fica salva pra ser reaproveitada
-   em outros formulários no futuro.
-4. **Preenchimento**: só depois que você clica em "Preencher formulário" é que os
-   valores são escritos na página de verdade. Seções dinâmicas ("+ Adicionar
-   experiência") e formulários em várias etapas são tratados automaticamente,
-   sempre com o mesmo ciclo de revisão a cada etapa nova.
-5. **Envio**: a extensão nunca clica no botão final de candidatura. Isso é sempre
-   manual, por design.
-
-Como a ferramenta ainda está em desenvolvimento, ainda existem alguns edge cases
-pra trabalhar.
-
-## Segurança da primeira versão
-
-- Perfil e API key ficam só em `chrome.storage.local` (nunca saem do seu navegador,
-  exceto as chamadas que você mesmo aciona pra API do Gemini).
-- `.env` é usado só como conveniência em desenvolvimento (pré-preenche o campo de
-  API key na tela de Opções) e está no `.gitignore`: nunca é commitado nem vai pro
-  bundle de produção.
-- A extensão nunca clica no botão final de envio de um formulário: isso é sempre
-  uma ação manual sua.
-- Campos `type="password"` são ignorados pelo scanner: nunca entram na análise nem
-  são mandados pro Gemini, mesmo que já tenham algum valor preenchido na página.
-- É basicamente o mesmo modelo de confiança do autocompletar nativo do navegador:
-  os dados ficam guardados localmente e só são usados pra preencher campos na
-  própria página, sob demanda sua. A diferença é que aqui o preenchimento é
-  inteligente (entende o contexto de cada campo em vez de só bater com o nome do
-  input) e sempre passa por uma revisão editável antes de ir pra página.
-
 ## License
 
 MIT - see [LICENSE](./LICENSE).
