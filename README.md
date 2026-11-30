@@ -11,7 +11,24 @@ limites de caracteres. **Nunca envia uma candidatura sozinho**: sempre mostra um
 painel de revisão editável antes de escrever qualquer coisa na página, e o botão
 final de "enviar" é sempre seu.
 
-## Como funciona
+## O novo LastForm
+
+O LastForm agora é um produto completo, com conta, painel e extensão para o Chrome, em português e inglês. O que mudou desde esta primeira versão:
+
+- **Currículo em PDF ou .docx.** O LastForm organiza sua experiência, formação, habilidades e contatos, e você só revisa.
+- **Um clique, formulário preenchido.** A extensão encontra os campos da vaga aberta na tela e preenche tudo.
+- **Aprende com você.** Suas respostas e correções melhoram os próximos preenchimentos.
+- **Banco de respostas.** Guarda o que você já respondeu, como "Por que você quer trabalhar aqui?", e reaproveita quando a pergunta aparecer de novo.
+- **Escolha a sua IA.** Gemini (Google) ou Groq, rodando direto da sua conta.
+- **Plano Pro sem chave.** A IA fica por nossa conta, sem configurar nada, e o plano guarda CPF, endereço e outros dados sensíveis com criptografia.
+- **Seus dados sob seu controle.** Baixe ou apague tudo quando quiser.
+- **Você sempre revisa.** Nada é enviado sem a sua aprovação.
+
+Dá para começar de graça, sem cartão: o plano Free inclui 10 preenchimentos por mês. Os planos Plus e Pro aumentam o limite.
+
+Conheça em [lastform.com.br](https://lastform.com.br).
+
+## Como funcionava a primeira versão
 
 1. **Perfil**: você sobe seu currículo em PDF na tela de Opções. Um parser local
    (`pdf.js`, sem enviar o binário pra fora) destrincha o PDF, extrai o texto e os
