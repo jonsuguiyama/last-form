@@ -15,6 +15,80 @@
 >
 > **Conheça mais em [lastform.com.br](https://lastform.com.br).**
 
+## Como o novo LastForm foi feito
+
+A primeira versão, descrita mais abaixo, era uma extensão que rodava inteira dentro do navegador: o currículo era lido localmente com pdf.js, o Gemini (plano gratuito) mapeava os campos, e tudo ficava em `chrome.storage.local`. Funcionou bem como prova de que a ideia se sustenta. Também deixou claros os limites desse desenho: sem conta, nada acompanha a pessoa entre computadores, não há como saber onde o preenchimento falha, e tudo depende da chave gratuita de quem usa. O novo LastForm nasceu para resolver isso.
+
+### Primeira versão e versão atual
+
+| | Primeira versão (este repositório) | LastForm hoje |
+|---|---|---|
+| Onde roda | Só no navegador | Extensão, site e servidor próprio |
+| Conta | Não existe | E-mail e senha, login com Google, GitHub e LinkedIn |
+| Currículo | PDF lido localmente com pdf.js | PDF e DOCX lidos no servidor, com revisão da pessoa antes de salvar |
+| Dados | `chrome.storage.local` | PostgreSQL, com exportação e exclusão a pedido |
+| IA | Gemini gratuito, com a chave da pessoa | Gemini ou Groq com a chave da pessoa, ou a IA do LastForm no plano Pro |
+| Respostas novas | Salvas só no navegador | Banco de respostas na conta, reaproveitado nas próximas vagas |
+| Dados sensíveis | Não tratados | Criptografados, só no Pro e só com consentimento |
+| Falhas | Sem registro | Telemetria de falhas agrupadas para corrigir o que realmente quebra |
+| Idiomas | Português | Português e inglês |
+| Cobrança | Não existe | Planos Free, Plus e Pro, com preço regional |
+
+### As três peças
+
+O produto tem três partes que se falam por uma API.
+
+| Peça | Tecnologia | Onde roda |
+|---|---|---|
+| Servidor | Node 24, Fastify 5, Drizzle ORM, PostgreSQL, Better Auth, Stripe | Railway |
+| Site | Next.js 16 (App Router), React 19, next-intl, Tailwind 4 | Railway, atrás da Cloudflare |
+| Extensão | Manifest V3, Vite 8 com crxjs, React 19 | No navegador da pessoa, pela Chrome Web Store |
+
+Além delas, o LastForm usa PostgreSQL na rede privada da Railway, Cloudflare R2 para guardar o currículo por poucos segundos, Resend para os e-mails, Stripe para a cobrança, Gemini e Groq como provedores de IA, Umami para contar visitas nas páginas públicas e OAuth do Google, GitHub e LinkedIn para o login social. Um serviço agendado roda todo dia às 06:00 UTC e gera um relatório de operação, com um usuário de banco que só lê.
+
+### Do currículo ao perfil
+
+A pessoa envia o PDF ou o DOCX pelo site. O arquivo vai direto da página para o Cloudflare R2, por um endereço assinado, sem passar pelo servidor. A API enfileira um trabalho de leitura, extrai o texto, entrega ao modelo de IA e recebe de volta um rascunho estruturado com experiências, formação, habilidades e contatos. A pessoa revisa campo a campo, e só então o perfil é gravado. O arquivo some do R2 assim que a leitura termina.
+
+Um cuidado que vale citar é separar nome próprio de sobrenome. "João Pedro da Silva Santos" vira nome "João Pedro" e sobrenome "da Silva Santos". Quem decide isso é a IA, uma única vez, na leitura do currículo. O sistema nunca adivinha na hora de preencher, porque qualquer regra baseada em palavras erra com nomes compostos. A pessoa confere o resultado e ele não é recalculado depois.
+
+### Do perfil ao formulário
+
+Na página da vaga, a extensão lê o formulário (rótulo, tipo, limite de caracteres e se o campo é obrigatório) e resolve primeiro, sem IA, tudo o que já se sabe com certeza: nome, sobrenome, e-mail, telefone, cidade, links e CPF salvo. Só o que sobra vai para a IA, pelo servidor. O resultado aparece em um painel de revisão dentro da própria página, com cada valor editável. Campos obrigatórios sem resposta ficam em destaque e bloqueiam o botão de preencher. A extensão só escreve na página depois que a pessoa clica, e nunca aperta o botão de avançar ou de enviar a candidatura. Ela também não guarda nada além do login: perfil e respostas vêm da API a cada uso.
+
+Seções que se repetem, como "Adicionar experiência" e "Adicionar formação", são agrupadas pelo significado dos campos que as antecedem, e não pela estrutura de HTML ao redor do botão, que muda de site para site.
+
+### Por que a IA fez toda a diferença
+
+Formulário de vaga não tem padrão. Cada empresa e cada sistema de recrutamento chama o mesmo campo de um jeito, pede coisas em ordem diferente, impõe limites de caracteres diferentes e mistura perguntas objetivas com perguntas abertas, como "Por que você quer trabalhar aqui?". Um preenchedor baseado só em regras precisa de uma regra nova para cada variação, e sempre perde para a próxima que aparece.
+
+A IA muda o jogo em quatro pontos:
+
+1. Ela entende o campo pelo contexto. Um campo chamado "Pretensão", "Expectativa" ou "Faixa desejada" é reconhecido pelo que significa, e não pelo nome exato.
+2. Ela lê o currículo em qualquer layout. PDFs e DOCX têm colunas, ícones e datas escritas de mil formas, e a IA devolve tudo em campos estruturados que o resto do sistema consegue usar.
+3. Ela adapta o texto ao espaço disponível, respeitando o limite de caracteres de cada campo.
+4. Ela responde perguntas abertas com base no que está no perfil, e a pessoa revisa antes de qualquer coisa ir para a página.
+
+Mesmo assim, a IA não é usada onde não precisa. Dados que o sistema já conhece com certeza (nome, e-mail, telefone, links) são preenchidos direto, por correspondência exata. Isso é mais rápido, não gasta chamada de IA e não envia o dado a nenhum provedor sem necessidade. A IA entra no que é ambíguo, e a revisão da pessoa fecha o ciclo.
+
+### Escolha da IA e planos
+
+Nos planos Free e Plus, a pessoa escolhe entre Gemini (Google) e Groq e usa a própria conta, com a chave guardada cifrada. No plano Pro, a IA é a do LastForm: usamos a chave paga do Gemini, e a pessoa não precisa cadastrar chave de API nenhuma.
+
+O Free preenche com os dados do currículo, 10 vezes por mês. O Plus permite até 500 preenchimentos por mês e passa a aprender com as respostas novas, salvando-as para as próximas candidaturas. O Pro permite até 1000 preenchimentos por mês, usa a IA do LastForm e guarda CPF, endereço e outros dados sensíveis com criptografia. Nenhum plano é ilimitado: há também um teto de chamadas de IA por hora e por dia, para conter uso em lote e automação.
+
+### Privacidade e segurança
+
+Dados sensíveis, como CPF, RG, endereço e diversidade, só são guardados no plano Pro, cifrados no servidor, e só depois de um aceite específico em Configurações. Quem desliga o consentimento tem os dados apagados na hora. O envio de informações a um provedor de IA também depende de consentimento explícito, que a pessoa pode retirar. A conta pode ser exportada e excluída a qualquer momento, em linha com a LGPD. O login usa cookie de sessão, a API limita o número de pedidos por IP e o servidor lê o plano da pessoa a cada requisição, sem confiar no que o navegador informa.
+
+### Qualidade e operação
+
+Cada pull request passa por lint, testes unitários, build e testes de ponta a ponta com Playwright. Um teste estrutural trava a organização do código, inclusive um teto de 400 linhas por arquivo. Em produção, as falhas de preenchimento são registradas e agrupadas, o que mostra quais sites e quais tipos de campo mais quebram e dá uma lista real do que corrigir primeiro. A API tem métricas agregadas, um retrato periódico do banco e suporte a OpenTelemetry. O banco usa migrações versionadas, aplicadas antes de cada publicação, e o desligamento do servidor espera os trabalhos em andamento terminarem.
+
+### Cobrança e preços
+
+A cobrança é feita pela Stripe, com checkout hospedado. O preço do Plus e do Pro varia por país, seguindo o poder de compra local, para que o plano faça sentido em qualquer lugar. Há pacotes de 3 e 6 meses, cupons, convites e programa de indicação.
+
 ---
 
 # LAST Form
